@@ -1,0 +1,15 @@
+# Secrets
+.env
+
+# Environnements virtuels
+venv/
+frontend/venv/
+
+# Cache Python & builds
+__pycache__/
+*.py[cod]
+.dist/
+frontend/.dist/
+
+#data
+full_schema.json

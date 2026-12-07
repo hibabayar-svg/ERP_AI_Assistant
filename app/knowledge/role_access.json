@@ -1,0 +1,82 @@
+{
+  "ACHAT": [
+    "Tiers",
+    "TiersAdresse",
+    "TiersType",
+    "Art",
+    "ArtCat",
+    "ArtTiers",
+    "Document",
+    "DocumentD",
+    "DocumentN",
+    "Stock",
+    "Site",
+    "Devise"
+  ],
+  "COMMERCIAL": [
+    "Tiers",
+    "TiersAdresse",
+    "TiersType",
+    "Art",
+    "ArtCat",
+    "Document",
+    "DocumentD",
+    "DocumentN",
+    "DocumentT",
+    "Reglement",
+    "ReglementD",
+    "Caisse",
+    "Devise",
+    "Site"
+  ],
+  "STOCK": [
+    "Art",
+    "ArtCat",
+    "ArtSite",
+    "Stock",
+    "DocumentS",
+    "Site",
+    "Document",
+    "DocumentD"
+  ],
+  "PRODUCTION": [
+    "Art",
+    "ArtCat",
+    "Gamme",
+    "GammeD",
+    "Machine",
+    "Stock",
+    "Site"
+  ],
+  "MAINTENANCE": [
+    "Machine",
+    "Gamme",
+    "GammeD",
+    "Art",
+    "Stock"
+  ],
+  "COMPTABILITE": [
+    "Document",
+    "DocumentD",
+    "DocumentT",
+    "Reglement",
+    "ReglementD",
+    "Tiers",
+    "Devise",
+    "Caisse"
+  ],
+  "Direction": ["*"],
+  "ADMIN": ["*"],
+  "QUALITE": [
+    "Art",
+    "ArtCat",
+    "Gamme",
+    "GammeD",
+    "Machine",
+    "Document",
+    "DocumentD"
+  ],
+  "METHODE":[
+    "Affaire"
+  ]
+}

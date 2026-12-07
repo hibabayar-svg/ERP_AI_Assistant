@@ -1,0 +1,184 @@
+{
+  "Document": {
+    "description": "Table principale des documents commerciaux (factures, avoirs, bons de livraison, commandes, devis...). Chaque ligne représente un document.",
+    "relations": [
+      "Document.Tiers_code = Tiers.Tiers_code (client ou fournisseur)",
+      "Document.Doc_Num = DocumentD.Doc_Num (entête → lignes de détail)",
+      "Document.Devise_Code = Devise.Devise_Code (devise)",
+      "Document.Doc_Type = DocumentN.DocN_Code (type du document, ex: AVC = Facture Avoir, CMD = Bon de Commande, FACTL = Facture Locale)",
+      "Document.Site_Code = Site.Site_Code (site)",
+      "Document.Doc_Num = DocumentT.Doc_Num (détail TVA)",
+      "Document.Doc_Num = DocumentS.Doc_Num (lien avec le stock)",
+      "Document.Doc_Num = ReglementD.Doc_Num (règlements liés au document)"
+    ]
+  },
+  "DocumentD": {
+    "description": "Lignes de détail des documents (articles, quantités, prix unitaires, remises, montants...).",
+    "relations": [
+      "DocumentD.Doc_Num = Document.Doc_Num (détail → entête)",
+      "DocumentD.Art_Code = Art.Art_Code (article de la ligne)",
+      "DocumentD.Art_Des = Art.Art_Des (désignation)"
+    ]
+  },
+  "DocumentN": {
+    "description": "Paramétrage / nature des documents (titre, comportement, validation, impact stock, etc.).",
+    "relations": [
+      "DocumentN.DocN_Code = Document.Doc_Nat"
+    ]
+  },
+  "DocumentT": {
+    "description": "Détail des montants de TVA par document.",
+    "relations": [
+      "DocumentT.Doc_Num = Document.Doc_Num"
+    ]
+  },
+  "DocumentS": {
+    "description": "Lien entre les documents et les mouvements / quantités de stock.",
+    "relations": [
+      "DocumentS.Doc_Num = Document.Doc_Num",
+      "DocumentS.Art_Code = Art.Art_Code",
+      "DocumentS.Sto_Id = Stock.Sto_Id"
+    ]
+  },
+  "Art": {
+    "description": "Table des articles (produits finis, matières premières, services...). Contient code, désignation, stock, prix, familles, etc.",
+    "relations": [
+      "Art.Art_Code = DocumentD.Art_Code",
+      "Art.ArtCat_Code = ArtCat.ArtCat_Code (catégorie)",
+      "Art.Art_Code = Stock.Art_Code (stock)",
+      "Art.Art_Code = ArtSite.Art_Code (stock par site)",
+      "Art.Art_Code = ArtTiers.Art_Code (lien article-tiers)",
+      "Art.Art_Code = ArtBarCode.Art_Code (codes-barres)",
+      "Art.Art_Code = ArtUnit.Art_Code (unités de mesure)"
+    ]
+  },
+  "ArtCat": {
+    "description": "Catégories d'articles. ArtCat_V = vendu (1/0), ArtCat_A = acheté (1/0).",
+    "relations": [
+      "ArtCat.ArtCat_Code = Art.ArtCat_Code"
+    ]
+  },
+  "ArtTiers": {
+    "description": "Lien entre un article et un tiers (fournisseur ou client spécifique à l'article).",
+    "relations": [
+      "ArtTiers.Art_Code = Art.Art_Code",
+      "ArtTiers.Tiers_code = Tiers.Tiers_code"
+    ]
+  },
+  "ArtSite": {
+    "description": "Stock et informations d'article par site.",
+    "relations": [
+      "ArtSite.Art_Code = Art.Art_Code",
+      "ArtSite.Site_Code = Site.Site_Code"
+    ]
+  },
+  "ArtBarCode": {
+    "description": "Codes-barres des articles.",
+    "relations": [
+      "ArtBarCode.Art_Code = Art.Art_Code"
+    ]
+  },
+  "ArtUnit": {
+    "description": "Unités de mesure et coefficients de conversion des articles.",
+    "relations": [
+      "ArtUnit.Art_Code = Art.Art_Code"
+    ]
+  },
+  "Tiers": {
+    "description": "Table des tiers (clients, fournisseurs, prospects...). Contient code, nom (RS), type, adresse, encours, etc.",
+    "relations": [
+      "Tiers.Tiers_code = Document.Tiers_code",
+      "Tiers.Tiers_code = TiersAdresse.Tiers_Code",
+      "Tiers.Tiers_Type = TiersType.Tiers_Type",
+      "Tiers.Tiers_code = ArtTiers.Tiers_code",
+      "Tiers.Tiers_code = Reglement.Tiers_code"
+    ]
+  },
+  "TiersAdresse": {
+    "description": "Adresses de livraison des tiers.",
+    "relations": [
+      "TiersAdresse.Tiers_Code = Tiers.Tiers_code"
+    ]
+  },
+  "TiersType": {
+    "description": "Types de tiers (Client, Fournisseur...). TiersType_Label explique le code Tiers_Type.",
+    "relations": [
+      "TiersType.Tiers_Type = Tiers.Tiers_Type"
+    ]
+  },
+  "Stock": {
+    "description": "Stock des articles (quantité, lot, variante, emplacement) par site.",
+    "relations": [
+      "Stock.Art_Code = Art.Art_Code",
+      "Stock.Site_Code = Site.Site_Code",
+      "Stock.Sto_Id = DocumentS.Sto_Id"
+    ]
+  },
+  "Site": {
+    "description": "Sites / établissements de l'entreprise.",
+    "relations": [
+      "Site.Site_Code = Document.Site_Code",
+      "Site.Site_Code = Stock.Site_Code",
+      "Site.Site_Code = ArtSite.Site_Code"
+    ]
+  },
+  "Devise": {
+    "description": "Devises (TND, USD, EUR...).",
+    "relations": [
+      "Devise.Devise_Code = Document.Devise_Code",
+      "Devise.Devise_Code = DeviseCours.Devise_Code",
+      "Devise.Devise_Code = ReglementD.Devise_Code"
+    ]
+  },
+  "DeviseCours": {
+    "description": "Historique des cours des devises.",
+    "relations": [
+      "DeviseCours.Devise_Code = Devise.Devise_Code"
+    ]
+  },
+  "Reglement": {
+    "description": "Règlements / paiements (chèques, virements, espèces...).",
+    "relations": [
+      "Reglement.Tiers_code = Tiers.Tiers_code",
+      "Reglement.Reg_Num = ReglementD.Reg_Num",
+      "Reglement.Reg_Caisse = Caisse.Caisse_Code"
+    ]
+  },
+  "ReglementD": {
+    "description": "Détail des règlements (lien avec les documents payés).",
+    "relations": [
+      "ReglementD.Reg_Num = Reglement.Reg_Num",
+      "ReglementD.Doc_Num = Document.Doc_Num",
+      "ReglementD.Devise_Code = Devise.Devise_Code"
+    ]
+  },
+  "Caisse": {
+    "description": "Caisses de l'entreprise.",
+    "relations": [
+      "Caisse.Caisse_Code = Reglement.Reg_Caisse"
+    ]
+  },
+  "Gamme": {
+    "description": "Gammes de fabrication (nomenclatures / modes opératoires).",
+    "relations": [
+      "Gamme.Gamme_Code = GammeD.Gamme_Code"
+    ]
+  },
+  "GammeD": {
+    "description": "Détail des opérations d'une gamme (machines, temps, outils...).",
+    "relations": [
+      "GammeD.Gamme_Code = Gamme.Gamme_Code",
+      "GammeD.GammeD_Machine = Machine.Machine_Code"
+    ]
+  },
+  "Machine": {
+    "description": "Machines de production.",
+    "relations": [
+      "Machine.Machine_Code = GammeD.GammeD_Machine"
+    ]
+  },
+  "Users": {
+    "description": "Utilisateurs de l'ERP (identifiants, droits, fonction, site...).",
+    "relations": []
+  }
+}

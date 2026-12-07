@@ -1,0 +1,209 @@
+{
+  "Doc_Num": {
+    "meaning": "Numéro séquentiel unique du document (clé primaire)"
+  },
+  "Doc_Type": {
+    "meaning": "Code court identifiant le type de document (ex: FA = Facture, AV = Avoir, BL = Bon de livraison, BC = Bon de commande)"
+  },
+  "Doc_Nat": {
+    "meaning": "Nature du document (lien avec DocumentN.DocN_Code)"
+  },
+  "Doc_Date": {
+    "meaning": "Date du document"
+  },
+  "Tiers_code": {
+    "meaning": "Code du tiers (client ou fournisseur)"
+  },
+  "Tiers_codeR": {
+    "meaning": "Code du tiers de règlement (parfois différent du tiers principal)"
+  },
+  "Doc_RS": {
+    "meaning": "Raison sociale / nom du tiers au moment du document"
+  },
+  "Doc_Valide": {
+    "meaning": "Statut de validation : 0 = Enregistré, 1 = Validé, 2 = Intégré"
+  },
+  "Doc_THT": {
+    "meaning": "Total Hors Taxe du document"
+  },
+  "Doc_TTTC": {
+    "meaning": "Total TTC du document"
+  },
+  "Doc_TTVA": {
+    "meaning": "Total TVA du document"
+  },
+  "Doc_RemT": {
+    "meaning": "Montant total de la remise"
+  },
+  "Devise_Code": {
+  "meaning": "Code de la devise du document (TND = dinar tunisien, USD = dollar). ATTENTION: la table Document contient des montants dans PLUSIEURS devises. Pour additionner des montants (SUM), il faut TOUJOURS filtrer sur une devise précise (ex: Devise_Code = 'TND') sinon le total mélange des devises différentes et n'a aucun sens."
+  },
+  "Doc_Devise_Cours": {
+  "meaning": "Taux de change appliqué sur le document au moment de sa création, pour convertir Doc_TTTC (qui est dans la devise du document, Devise_Code) vers la devise de référence TND. Formule : Montant_TND = Doc_TTTC * Doc_Devise_Cours (si Devise_Code = 'TND', Doc_Devise_Cours = 1)"
+},
+  "Site_Code": {
+    "meaning": "Code du site / établissement"
+  },
+  "Art_Code": {
+    "meaning": "Code unique de l'article"
+  },
+  "Art_Des": {
+    "meaning": "Désignation principale de l'article"
+  },
+  "Art_Des1": {
+    "meaning": "Désignation complémentaire 1"
+  },
+  "Art_Des2": {
+    "meaning": "Désignation complémentaire 2"
+  },
+  "Art_Stock": {
+    "meaning": "Quantité en stock de l'article"
+  },
+  "ArtCat_Code": {
+    "meaning": "Code de la catégorie de l'article (ex: CONSM = Consommable)"
+  },
+  "ArtCat_V": {
+    "meaning": "Indique si la catégorie est vendue (1 = oui, 0 = non)"
+  },
+  "ArtCat_A": {
+    "meaning": "Indique si la catégorie est achetée (1 = oui, 0 = non)"
+  },
+  "Art_Famille1": {
+    "meaning": "Famille niveau 1 de l'article"
+  },
+  "Art_Famille2": {
+    "meaning": "Famille niveau 2 de l'article"
+  },
+  "Art_Famille3": {
+    "meaning": "Famille niveau 3 de l'article"
+  },
+  "Art_PV": {
+    "meaning": "Prix de vente de l'article"
+  },
+  "Art_PMP": {
+    "meaning": "Prix Moyen Pondéré de l'article"
+  },
+  "Art_DPA": {
+    "meaning": "Dernier Prix d'Achat"
+  },
+  "DocD_Q": {
+    "meaning": "Quantité de l'article sur la ligne de document"
+  },
+  "DocD_PUHTB": {
+    "meaning": "Prix Unitaire Hors Taxe Brut"
+  },
+  "DocD_PUHTN": {
+    "meaning": "Prix Unitaire Hors Taxe Net (après remise)"
+  },
+  "DocD_TxRem": {
+    "meaning": "Taux de remise (en %)"
+  },
+  "DocD_Rem": {
+    "meaning": "Montant de la remise sur la ligne"
+  },
+  "DocD_THT": {
+    "meaning": "Total Hors Taxe de la ligne"
+  },
+  "DocD_TTC": {
+    "meaning": "Total TTC de la ligne"
+  },
+  "DocD_TxTVA": {
+    "meaning": "Taux de TVA de la ligne"
+  },
+  "DocN_Code": {
+    "meaning": "Code de la nature du document"
+  },
+  "DocN_Titre": {
+    "meaning": "Libellé / titre de la nature du document"
+  },
+  "Tiers_Type": {
+    "meaning": "Code du type de tiers (Client, Fournisseur...)"
+  },
+  "TiersType_Label": {
+    "meaning": "Libellé explicatif du type de tiers"
+  },
+  "Tiers_RS": {
+    "meaning": "Raison sociale / Nom du tiers"
+  },
+  "Tiers_Adresse": {
+    "meaning": "Adresse principale du tiers"
+  },
+  "Tiers_AdresseLiv": {
+    "meaning": "Adresse de livraison du tiers"
+  },
+  "Tiers_Ville": {
+    "meaning": "Ville du tiers"
+  },
+  "Tiers_CP": {
+    "meaning": "Code postal du tiers"
+  },
+  "Tiers_Encours": {
+    "meaning": "Encours actuel du tiers"
+  },
+  "Tiers_EncoursMaxi": {
+    "meaning": "Encours maximum autorisé"
+  },
+  "Sto_Q": {
+    "meaning": "Quantité en stock"
+  },
+  "Sto_QP": {
+    "meaning": "Quantité préparée / réservée"
+  },
+  "Sto_Solde": {
+    "meaning": "Solde de stock"
+  },
+  "Sto_Lot": {
+    "meaning": "Numéro de lot"
+  },
+  "Sto_Emp": {
+    "meaning": "Emplacement de stock"
+  },
+  "Site_Des": {
+    "meaning": "Désignation / nom du site"
+  },
+  "Devise_Nom": {
+    "meaning": "Nom de la devise"
+  },
+  "Devise_Symbole": {
+    "meaning": "Symbole de la devise"
+  },
+  "Devise_Cours": {
+    "meaning": "Cours actuel de la devise"
+  },
+  "Reg_Num": {
+    "meaning": "Numéro du règlement"
+  },
+  "Reg_Montant": {
+    "meaning": "Montant du règlement"
+  },
+  "Reg_DateReglement": {
+    "meaning": "Date du règlement"
+  },
+  "Reg_Type": {
+    "meaning": "Type de règlement (chèque, virement, espèces...)"
+  },
+  "Reg_Status": {
+    "meaning": "Statut du règlement"
+  },
+  "Machine_Code": {
+    "meaning": "Code de la machine"
+  },
+  "Machine_Lib": {
+    "meaning": "Libellé de la machine"
+  },
+  "Gamme_Code": {
+    "meaning": "Code de la gamme de fabrication"
+  },
+  "Gamme_Des": {
+    "meaning": "Désignation de la gamme"
+  },
+  "User_Id": {
+    "meaning": "Identifiant de l'utilisateur"
+  },
+  "User_Nom": {
+    "meaning": "Nom de l'utilisateur"
+  },
+  "User_Fonction": {
+    "meaning": "Fonction / service de l'utilisateur"
+  }
+}
